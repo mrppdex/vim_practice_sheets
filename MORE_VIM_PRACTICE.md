@@ -887,14 +887,14 @@ Split set 8: Horizontal Split practice.
 * **Keystrokes**: `qq, I'<Esc>, A'<Esc>, q, down, @q`
 * **Practice Block**:
 ```text
-item_a_8
 item_b_8
 item_c_8
+item_d_8
 ```
 * **Expected Outcome**:
 ```text
-'item_a_8'
-'item_b_8'
+item_a_8
+item_b_8
 item_c_8
 ```
 
@@ -952,7 +952,7 @@ const bad_value_9 = 'redundant_word_keep_this';
 * **Keystrokes**: `I// `
 * **Practice Block**:
 ```text
-// this_line_9_needs_comment
+this_line_9_needs_comment
 ```
 * **Expected Outcome**:
 ```text
@@ -973,9 +973,9 @@ let list_9 = [1, 2, 'value', 4];
 * **Keystrokes**: `Ctrl+v, select down, $, A = true`
 * **Practice Block**:
 ```text
-config_a_9 = true
-config_b_9 = true
-config_c_9 = true
+config_a_9
+config_b_9
+config_c_9
 ```
 * **Expected Outcome**:
 ```text
@@ -990,6 +990,8 @@ config_c_9 = true
 * **Practice Block**:
 ```text
 right_9 = left_9
+right_9 = left_9
+s/\v(\w+)\s*=\s*(\w+)/\2 = \1/
 ```
 * **Expected Outcome**: `right_9 = left_9`
 
@@ -1033,9 +1035,9 @@ import sys
 * **Keystrokes**: `:%norm Iprefix_`
 * **Practice Block**:
 ```text
-prefix_raw_data_a_9
-prefix_raw_data_b_9
-prefix_raw_data_c_9
+raw_data_a_9
+raw_data_b_9
+raw_data_c_9
 ```
 * **Expected Outcome**:
 ```text
@@ -1832,9 +1834,7 @@ class EventHandler_16:
 * **Practice Block**:
 ```text
 line1
-# COMMENT_16
 line2
-# COMMENT_16
 line3
 ```
 * **Expected Outcome**:
@@ -1870,7 +1870,7 @@ const bad_value_17 = 'delete_me_redundant_word_keep_this';
 * **Keystrokes**: `I// `
 * **Practice Block**:
 ```text
-this_line_17_needs_comment
+// this_line_17_needs_comment
 ```
 * **Expected Outcome**:
 ```text
@@ -1882,7 +1882,7 @@ this_line_17_needs_comment
 * **Keystrokes**: `citNew Content`
 * **Practice Block**:
 ```text
-<div id='tag_17'>Old Content Here</div>
+<div id='tag_17'>New content</div>
 ```
 * **Expected Outcome**: `<div id='tag_17'>New Content</div>`
 
@@ -1891,9 +1891,9 @@ this_line_17_needs_comment
 * **Keystrokes**: `Ctrl+v, select down, $, A = true`
 * **Practice Block**:
 ```text
-config_a_17
-config_b_17
-config_c_17
+config_a_17 = true
+config_b_17 = true
+config_c_17 = true
 ```
 * **Expected Outcome**:
 ```text
@@ -1907,7 +1907,7 @@ config_c_17 = true
 * **Keystrokes**: `:s/\(\w\+\) = \(\w\+\)/\2 = \1/`
 * **Practice Block**:
 ```text
-left_17 = right_17
+right_17 = left_17
 ```
 * **Expected Outcome**: `right_17 = left_17`
 
@@ -1951,9 +1951,9 @@ import sys
 * **Keystrokes**: `:%norm Iprefix_`
 * **Practice Block**:
 ```text
-raw_data_a_17
-raw_data_b_17
-raw_data_c_17
+prefix_raw_data_a_17
+prefix_raw_data_b_17
+prefix_raw_data_c_17
 ```
 * **Expected Outcome**:
 ```text
@@ -1979,7 +1979,7 @@ prefix_raw_data_c_17
 * **Keystrokes**: `fss, x`
 * **Practice Block**:
 ```text
-# This comment containss a spelling mistake_18.
+# This comment contains a spelling mistake_18.
 ```
 * **Expected Outcome**: `# This comment contains a spelling mistake_18.`
 
@@ -1989,6 +1989,7 @@ prefix_raw_data_c_17
 * **Practice Block**:
 ```text
 Header_18
+SubHeader_18
 ```
 * **Expected Outcome**:
 ```text
@@ -2001,7 +2002,7 @@ SubHeader_18
 * **Keystrokes**: `di{`
 * **Practice Block**:
 ```text
-if (err) { return log_error_18() }
+if (err) {}
 ```
 * **Expected Outcome**: `if (err) {}`
 
@@ -2010,9 +2011,9 @@ if (err) { return log_error_18() }
 * **Keystrokes**: `Ctrl+v, select down, l, d`
 * **Practice Block**:
 ```text
-## header_1_18
-## header_2_18
-## header_3_18
+ header_1_18
+ header_2_18
+ header_3_18
 ```
 * **Expected Outcome**:
 ```text
@@ -2064,9 +2065,7 @@ def run_job_18():
 * **Keystrokes**: `:v/KEEP_THIS_18/d`
 * **Practice Block**:
 ```text
-discard_line_18
 KEEP_THIS_18
-discard_other_18
 ```
 * **Expected Outcome**:
 ```text
@@ -2090,7 +2089,7 @@ app_initializer_19{param_a, param_b, param_c}
 * **Keystrokes**: `f-, D`
 * **Practice Block**:
 ```text
-local debug_19 = true -- remove all comments from here to end
+local debug_19 = true
 ```
 * **Expected Outcome**: `local debug_19 = true `
 
@@ -2099,8 +2098,7 @@ local debug_19 = true -- remove all comments from here to end
 * **Keystrokes**: `J`
 * **Practice Block**:
 ```text
-Joined_string_a_19
-Joined_string_b_19
+Joined_string_a_19 Joined_string_b_19
 ```
 * **Expected Outcome**:
 ```text
@@ -2112,7 +2110,7 @@ Joined_string_a_19 Joined_string_b_19
 * **Keystrokes**: `f', ci'value`
 * **Practice Block**:
 ```text
-let list_19 = [1, 2, 'replace_me', 4];
+let list_19 = [1, 2, 'value', 4];
 ```
 * **Expected Outcome**: `let list_19 = [1, 2, 'value', 4];`
 
@@ -2121,9 +2119,9 @@ let list_19 = [1, 2, 'replace_me', 4];
 * **Keystrokes**: `V, select down, >`
 * **Practice Block**:
 ```text
-code_block_a_19
-  code_block_b_19
-  code_block_c_19
+  code_block_a_19
+    code_block_b_19
+    code_block_c_19
 ```
 * **Expected Outcome**:
 ```text
